@@ -8,7 +8,7 @@ import {
   formatDistance, formatDuration, formatSpeed, formatDate, escapeHtml,
 } from './speed.js';
 
-export const APP_VERSION = '0.2.0';
+export const APP_VERSION = '0.2.1';
 
 const $ = (id) => document.getElementById(id);
 
@@ -51,8 +51,11 @@ function route() {
 }
 
 function showOnMap(trip) {
-  if (currentRoute() !== 'map') location.hash = '#/map';
-  // Wait for the map view to become visible before measuring it.
+  if (currentRoute() !== 'map') {
+    location.hash = '#/map';
+    route(); // show the map view now; the hashchange event comes later
+  }
+  // Wait for the map view to be laid out before measuring it.
   requestAnimationFrame(() => map.focusTrip(trip));
 }
 
