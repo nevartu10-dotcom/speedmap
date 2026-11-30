@@ -9,4 +9,5 @@ Mobile-first PWA. Keep these conventions:
 - **Third-party requests** (APIs, map tiles) are not cached by the service worker. Handle offline failures in the UI.
 - **Secrets** never go in the repo. This is a static client app, so any key in it is public.
 - **Branches.** `main` is the public release, `dev` is for development. Work on `dev` unless told otherwise.
+- **Hosting.** GitHub Pages from `main` (https://nevartu10-dotcom.github.io/speedmap/). Keep all paths relative, since the app runs under `/speedmap/`. No Cloudflare for now.
 - **Language.** UI text in English.

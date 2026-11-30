@@ -30,14 +30,19 @@ python3 -m http.server 8080
 npx serve .
 ```
 
-Then open http://localhost:8080. To test on a phone on the same Wi‑Fi, use your computer's IP address. Note that the service worker only runs over HTTPS or on localhost, so use the deployed preview URL to test installing the app.
+Then open http://localhost:8080. To test on a phone on the same Wi‑Fi, use your computer's IP address. Note that the service worker only runs over HTTPS or on localhost, so use the GitHub Pages URL to test installing the app.
 
-## Deploy (Cloudflare Pages)
+## Deploy (GitHub Pages)
 
-- Framework preset: **None**
-- Build command: *(leave empty)*
-- Build output directory: `/`
-- `main` = public release, `dev` = development (preview deployment)
+The app is served straight from the repo with GitHub Pages:
+
+- Settings → Pages → Source: **Deploy from a branch**, Branch: `main`, folder `/ (root)`
+- Live URL: https://nevartu10-dotcom.github.io/speedmap/
+- `main` = what's live, `dev` = development. Merge `dev` into `main` to publish.
+- `.nojekyll` makes GitHub serve the files as-is.
+- GitHub Pages on the free plan needs the repo to stay **public**.
+- All paths are relative, so the app works under the `/speedmap/` sub-path.
+- `_headers` is only used by Cloudflare Pages/Netlify. GitHub Pages ignores it, which is fine.
 
 ## Releasing a new version
 
