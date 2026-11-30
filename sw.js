@@ -1,6 +1,6 @@
 // Speedmap service worker.
 // Bump CACHE_VERSION on every release so users get the new files.
-const CACHE_VERSION = 'speedmap-v0.1.0';
+const CACHE_VERSION = 'speedmap-v0.1.1';
 
 // App shell: everything needed to start the app offline.
 const APP_SHELL = [

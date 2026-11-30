@@ -3,7 +3,7 @@
   "short_name": "Speedmap",
   "description": "Speedmap",
   "id": "./",
-  "start_url": "./#/map",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",

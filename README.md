@@ -6,17 +6,16 @@ A mobile-first Progressive Web App (PWA).
 
 - Plain HTML, CSS and JavaScript (ES modules). No build step and no dependencies.
 - Service worker (`sw.js`) for offline use and install-to-home-screen.
-- Hash-based router (`#/map`, `#/list`, `#/settings`), so it works on any static host.
 
 ## Project structure
 
 ```
-index.html            App shell (top bar, content area, bottom tab bar)
+index.html            App shell (empty <main id="app">)
 manifest.webmanifest  PWA manifest (name, colours, icons)
 sw.js                 Service worker (offline cache + update flow)
 _headers              Cache/security headers for Cloudflare Pages
-css/app.css           Styles (mobile-first, safe-area aware, dark mode)
-js/app.js             Router, views, online/offline status, SW registration
+css/app.css           Base styles (safe-area aware, dark mode)
+js/app.js             Entry point, service worker registration
 icons/                App icons (192, 512, maskable 512, apple-touch 180)
 ```
 
@@ -51,7 +50,3 @@ The app is served straight from the repo with GitHub Pages:
 3. If you added new files that must work offline, add them to `APP_SHELL` in `sw.js`.
 
 Installed users will see a "A new version is available" toast with a **Reload** button.
-
-## Adding a view
-
-Add an entry to `routes` in `js/app.js` and a matching link in the tab bar in `index.html`.
