@@ -8,7 +8,7 @@ import {
   formatDistance, formatDuration, formatSpeed, formatDate, escapeHtml,
 } from './speed.js';
 
-export const APP_VERSION = '0.2.1';
+export const APP_VERSION = '0.2.2';
 
 const $ = (id) => document.getElementById(id);
 

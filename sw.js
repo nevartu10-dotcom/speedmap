@@ -1,6 +1,6 @@
 // Speedmap service worker.
 // Bump CACHE_VERSION on every release so users get the new files.
-const CACHE_VERSION = 'speedmap-v0.2.1';
+const CACHE_VERSION = 'speedmap-v0.2.2';
 
 // App shell: everything needed to start the app offline.
 const APP_SHELL = [
@@ -20,7 +20,13 @@ const APP_SHELL = [
 const LIB_ORIGIN = 'https://unpkg.com';
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE_VERSION).then((cache) => cache.addAll(APP_SHELL)));
+  // cache: 'reload' skips the browser's HTTP cache (GitHub Pages caches files for 10 min),
+  // so a new version never installs stale files.
+  event.waitUntil(
+    caches.open(CACHE_VERSION).then((cache) =>
+      cache.addAll(APP_SHELL.map((url) => new Request(url, { cache: 'reload' })))
+    )
+  );
 });
 
 self.addEventListener('activate', (event) => {
