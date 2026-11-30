@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Speedmap</title>
-  <meta name="description" content="Speedmap">
+  <meta name="description" content="Record your drives and see your speed on the map.">
   <meta name="theme-color" content="#0b1f3a">
   <meta name="color-scheme" content="light dark">
 
@@ -17,11 +17,96 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Speedmap">
 
+  <!-- Leaflet map library (cached by the service worker for offline start) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
+
   <link rel="stylesheet" href="css/app.css">
-  <script src="js/app.js" type="module" defer></script>
+  <script src="js/app.js" type="module"></script>
 </head>
 <body>
-  <main id="app"></main>
+  <main id="app">
+    <!-- Map -->
+    <section id="view-map" class="view view--map">
+      <div id="map" aria-label="Map"></div>
+
+      <div id="map-error" class="banner" hidden>
+        The map could not load. Check your connection. Recording still works.
+      </div>
+
+      <div id="hud" class="hud" hidden>
+        <div id="hud-bar" class="hud__bar"></div>
+        <div class="hud__speed"><span id="hud-speed">–</span><small>km/h</small></div>
+        <div class="hud__meta"><span id="hud-time">0:00:00</span> · <span id="hud-dist">0.00 km</span></div>
+        <div id="hud-status" class="hud__status"></div>
+      </div>
+
+      <div class="map-controls">
+        <div class="legend" aria-label="Speed colours">
+          <span id="legend-min">30</span>
+          <span class="legend__bar"></span>
+          <span id="legend-max">100</span>
+          <small>km/h</small>
+        </div>
+
+        <button id="rec-btn" class="rec-btn" type="button" aria-label="Start recording">
+          <span class="rec-btn__icon"></span>
+          <span id="rec-label" class="rec-btn__label">Record</span>
+        </button>
+
+        <button id="locate-btn" class="round-btn" type="button" aria-label="Center on my location">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" fill="currentColor"/>
+            <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M12 1v4M12 19v4M1 12h4M19 12h4" stroke="currentColor" stroke-width="2"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Trips -->
+    <section id="view-trips" class="view view--page" hidden>
+      <h1>Trips</h1>
+      <div id="trip-list" class="trip-list"></div>
+    </section>
+
+    <!-- Settings -->
+    <section id="view-settings" class="view view--page" hidden>
+      <h1>Settings</h1>
+      <form id="settings-form" class="card" novalidate>
+        <h2>Speed colours</h2>
+        <label class="field">
+          <span>Minimum speed (green)</span>
+          <span class="field__input"><input id="min-speed" type="number" inputmode="numeric" min="0" max="400" step="1" required><em>km/h</em></span>
+        </label>
+        <label class="field">
+          <span>Maximum speed (red)</span>
+          <span class="field__input"><input id="max-speed" type="number" inputmode="numeric" min="1" max="400" step="1" required><em>km/h</em></span>
+        </label>
+        <div class="gradient-preview">
+          <span class="legend__bar"></span>
+          <div class="gradient-preview__labels"><span id="preview-min"></span><span id="preview-max"></span></div>
+        </div>
+        <p id="settings-error" class="error" role="alert" hidden></p>
+        <button type="submit" class="btn btn--primary">Save</button>
+      </form>
+
+      <div class="card">
+        <h2>Good to know</h2>
+        <p>Speedmap records only while the app is open on screen. The screen stays on during a recording. If you switch apps or lock the phone, the gap will not be drawn on the map.</p>
+        <p>Trips are stored only on this phone.</p>
+        <p class="muted">Version <span id="app-version"></span></p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabbar" aria-label="Main">
+    <a href="#/map" class="tabbar__item" data-route="map">Map</a>
+    <a href="#/trips" class="tabbar__item" data-route="trips">Trips</a>
+    <a href="#/settings" class="tabbar__item" data-route="settings">Settings</a>
+  </nav>
+
+  <div id="toast" class="toast toast--info" role="status" hidden></div>
 
   <div id="update-toast" class="toast" hidden>
     <span>A new version is available.</span>

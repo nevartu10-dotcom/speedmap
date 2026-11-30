@@ -1,6 +1,6 @@
 // Speedmap service worker.
 // Bump CACHE_VERSION on every release so users get the new files.
-const CACHE_VERSION = 'speedmap-v0.1.1';
+const CACHE_VERSION = 'speedmap-v0.2.0';
 
 // App shell: everything needed to start the app offline.
 const APP_SHELL = [
@@ -8,10 +8,16 @@ const APP_SHELL = [
   './index.html',
   './css/app.css',
   './js/app.js',
+  './js/db.js',
+  './js/mapview.js',
+  './js/recorder.js',
+  './js/speed.js',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
 ];
+
+const LIB_ORIGIN = 'https://unpkg.com';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE_VERSION).then((cache) => cache.addAll(APP_SHELL)));
@@ -36,7 +42,21 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
 
-  // Only handle our own origin; let third-party requests (APIs, map tiles) go straight to the network.
+  // The Leaflet library from the CDN is cached so the app can start offline.
+  if (url.origin === LIB_ORIGIN) {
+    event.respondWith(
+      caches.match(request).then((cached) => cached || fetch(request).then((response) => {
+        if (response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE_VERSION).then((cache) => cache.put(request, copy));
+        }
+        return response;
+      }))
+    );
+    return;
+  }
+
+  // Other third-party requests (map tiles) go straight to the network.
   if (url.origin !== self.location.origin) return;
 
   // Navigations: network first, fall back to the cached shell when offline.
