@@ -1,0 +1,21 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Dependencies and builds (if a toolchain is added later)
+node_modules/
+dist/
+build/
+.cache/
+
+# Secrets – never commit
+.env
+.env.*
+!.env.example
+
+# Cloudflare / local tooling
+.wrangler/
+*.log

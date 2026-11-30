@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Speedmap</title>
+  <meta name="description" content="Speedmap">
+  <meta name="theme-color" content="#0b1f3a">
+  <meta name="color-scheme" content="light dark">
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Speedmap">
+
+  <link rel="stylesheet" href="css/app.css">
+  <script src="js/app.js" type="module" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <h1 class="topbar__title">Speedmap</h1>
+    <span id="net-status" class="net-status" hidden>Offline</span>
+  </header>
+
+  <main id="app" class="content">
+    <!-- Views are rendered here by js/app.js -->
+  </main>
+
+  <nav class="tabbar" aria-label="Main">
+    <a href="#/map" class="tabbar__item" data-route="map">Map</a>
+    <a href="#/list" class="tabbar__item" data-route="list">List</a>
+    <a href="#/settings" class="tabbar__item" data-route="settings">Settings</a>
+  </nav>
+
+  <div id="update-toast" class="toast" hidden>
+    <span>A new version is available.</span>
+    <button id="update-reload" type="button">Reload</button>
+  </div>
+
+  <noscript>Speedmap needs JavaScript to run.</noscript>
+</body>
+</html>
